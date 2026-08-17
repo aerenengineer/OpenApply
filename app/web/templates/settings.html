@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Settings - OpenApply{% endblock %}
+{% block content %}
+<h2 class="mb-3">Settings</h2>
+
+<form action="/settings" method="post">
+  <div class="card mb-3">
+    <div class="card-header">AI Provider</div>
+    <div class="card-body row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Provider</label>
+        <select class="form-select" name="ai_provider">
+          {% for p in ai_providers %}
+          <option value="{{ p }}" {% if settings.ai_provider == p %}selected{% endif %}>{{ p|capitalize }}</option>
+          {% endfor %}
+        </select>
+        <div class="form-text">API keys are set in <code>.env</code> (see <code>.env.example</code>), never here.</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Model (optional)</label>
+        <input class="form-control" name="ai_model" value="{{ settings.ai_model or '' }}" placeholder="provider default if blank">
+      </div>
+      <div class="col-12"><p class="text-muted small mb-0">"None" runs OpenApply fully rule-based - discovery, matching, sponsorship analysis, resume tailoring, and form autofill all still work.</p></div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Application Behavior</div>
+    <div class="card-body row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Default mode</label>
+        <select class="form-select" name="default_mode">
+          <option value="ASSISTED" {% if settings.default_mode == 'ASSISTED' %}selected{% endif %}>Assisted (fill, never submit)</option>
+          <option value="AUTO_ALLOWED" {% if settings.default_mode == 'AUTO_ALLOWED' %}selected{% endif %}>Auto-allowed (only for allow-listed providers)</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Browser mode</label>
+        <select class="form-select" name="browser_headless">
+          <option value="false" {% if not settings.browser_headless %}selected{% endif %}>Visible (recommended)</option>
+          <option value="true" {% if settings.browser_headless %}selected{% endif %}>Headless</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Minimum match score</label>
+        <input class="form-control" type="number" name="minimum_match_score" value="{{ settings.minimum_match_score or 40 }}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Max jobs per provider</label>
+        <input class="form-control" type="number" name="max_jobs_per_provider" value="{{ settings.max_jobs_per_provider or 200 }}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Request delay (seconds)</label>
+        <input class="form-control" type="number" name="request_delay_seconds" value="{{ settings.request_delay_seconds or 3 }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Providers & Regions</div>
+    <div class="card-body row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Enabled discovery providers</label>
+        {% for p in all_providers %}
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="enabled_providers" value="{{ p }}" id="prov-{{ p }}" {% if p in (settings.enabled_providers or []) %}checked{% endif %}>
+          <label class="form-check-label" for="prov-{{ p }}">{{ p }}</label>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Auto-submit allow-listed providers <span class="text-muted small">(AUTO_ALLOWED mode only; LinkedIn/Indeed can never be added)</span></label>
+        {% for p in all_providers %}
+        {% if p not in ('linkedin', 'indeed') %}
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="auto_submit_allowed_providers" value="{{ p }}" id="auto-{{ p }}" {% if p in (settings.auto_submit_allowed_providers or []) %}checked{% endif %}>
+          <label class="form-check-label" for="auto-{{ p }}">{{ p }}</label>
+        </div>
+        {% endif %}
+        {% endfor %}
+        <label class="form-label mt-3">Target regions</label>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="target_regions" value="US" id="reg-us" {% if 'US' in (settings.target_regions or []) %}checked{% endif %}>
+          <label class="form-check-label" for="reg-us">United States</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="target_regions" value="EU" id="reg-eu" {% if 'EU' in (settings.target_regions or []) %}checked{% endif %}>
+          <label class="form-check-label" for="reg-eu">European Union</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary">Save Settings</button>
+</form>
+{% endblock %}

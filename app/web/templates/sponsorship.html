@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Visa / Sponsorship - OpenApply{% endblock %}
+{% block content %}
+<h2 class="mb-3">Visa / Sponsorship</h2>
+
+{% if import_message %}<div class="alert alert-info">{{ import_message }}</div>{% endif %}
+
+<div class="card mb-4">
+  <div class="card-header">Your Work Authorization (LOCKED FACT - never AI-guessed)</div>
+  <div class="card-body">
+    <form action="/sponsorship" method="post">
+      <div class="mb-3">
+        <label class="form-label">Are you willing to relocate?</label>
+        <select class="form-select" name="willing_to_relocate">
+          <option value="unknown" {% if tristate(profile.willing_to_relocate) == 'unknown' %}selected{% endif %}>Unknown / prefer not to answer</option>
+          <option value="yes" {% if tristate(profile.willing_to_relocate) == 'yes' %}selected{% endif %}>Yes</option>
+          <option value="no" {% if tristate(profile.willing_to_relocate) == 'no' %}selected{% endif %}>No</option>
+        </select>
+      </div>
+      <h6 class="mt-4">United States</h6>
+      {% for q in us_questions %}
+      <div class="mb-3">
+        <label class="form-label">{{ q.label }}</label>
+        <select class="form-select" name="{{ q.key }}">
+          <option value="unknown" {% if tristate(profile[q.key]) == 'unknown' %}selected{% endif %}>Unknown / prefer not to answer</option>
+          <option value="yes" {% if tristate(profile[q.key]) == 'yes' %}selected{% endif %}>Yes</option>
+          <option value="no" {% if tristate(profile[q.key]) == 'no' %}selected{% endif %}>No</option>
+        </select>
+      </div>
+      {% endfor %}
+      <h6 class="mt-4">European Union</h6>
+      {% for q in eu_questions %}
+      <div class="mb-3">
+        <label class="form-label">{{ q.label }}</label>
+        <select class="form-select" name="{{ q.key }}">
+          <option value="unknown" {% if tristate(profile[q.key]) == 'unknown' %}selected{% endif %}>Unknown / prefer not to answer</option>
+          <option value="yes" {% if tristate(profile[q.key]) == 'yes' %}selected{% endif %}>Yes</option>
+          <option value="no" {% if tristate(profile[q.key]) == 'no' %}selected{% endif %}>No</option>
+        </select>
+      </div>
+      {% endfor %}
+      <button class="btn btn-primary">Save</button>
+    </form>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header">Import H-1B Employer Data</div>
+  <div class="card-body">
+    <p class="text-muted small">Accepts this project's simple schema, USCIS Employer Data Hub
+      exports, or DOL LCA disclosure files - format is auto-detected.</p>
+    <form action="/sponsorship/import-h1b" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+      <input class="form-control" type="file" name="csv_file" accept=".csv" required>
+      <button class="btn btn-outline-primary">Import</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Employer Sponsor History ({{ history_rows|length }})</div>
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Company</th><th>Petitions</th><th>Recent</th><th>Latest Year</th><th>Confidence</th><th>Source</th></tr></thead>
+      <tbody>
+      {% for row in history_rows %}
+        <tr>
+          <td>{{ row.company_name }}</td>
+          <td>{{ row.number_of_petitions or "-" }}</td>
+          <td>{{ row.recent_petitions or "-" }}</td>
+          <td>{{ row.latest_year or "-" }}</td>
+          <td>{{ row.confidence }}%</td>
+          <td class="text-muted small">{{ row.source }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No employer history imported yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

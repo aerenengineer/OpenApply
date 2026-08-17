@@ -1,0 +1,82 @@
+{
+  "_comment": "Default OpenApply settings. Copied to user_data/settings.json on first run (or via the Settings page) and edited from there - this file itself is never modified by the app. target_roles/target_regions below are just a generic starting example; set your own from the web UI's Job Preferences page.",
+
+  "browser_headless": false,
+  "default_mode": "ASSISTED",
+  "max_jobs_per_provider": 200,
+  "request_delay_seconds": 3,
+  "minimum_match_score": 40,
+
+  "target_regions": ["US"],
+
+  "enabled_providers": ["greenhouse", "lever", "ashby", "smartrecruiters", "company_careers"],
+
+  "auto_submit_allowed_providers": [],
+  "auto_submit_never": ["linkedin", "indeed"],
+
+  "target_roles": [
+    "Software Engineer",
+    "Backend Engineer",
+    "Full Stack Engineer"
+  ],
+
+  "deprioritized_level_keywords": ["senior", "staff", "principal", "lead", "director", "manager", "head of"],
+
+  "ai_provider": "none",
+  "ai_model": "",
+
+  "sponsorship_terms": [
+    "H1B", "H-1B", "visa sponsorship", "immigration sponsorship", "sponsorship available",
+    "work visa", "OPT", "STEM OPT", "international candidates", "new grad", "entry level",
+    "EU Blue Card", "work permit", "relocation support", "relocation package",
+    "visa support", "sponsor a visa", "international candidates welcome"
+  ],
+
+  "negative_sponsorship_phrases": [
+    "no sponsorship",
+    "will not sponsor",
+    "will not sponsor now or in the future",
+    "must be authorized to work without sponsorship",
+    "us citizenship required",
+    "u.s. citizen required",
+    "security clearance required",
+    "active clearance required",
+    "us persons only",
+    "does not sponsor",
+    "unable to sponsor",
+    "cannot sponsor",
+    "not sponsor employment visas",
+    "no visa sponsorship is available",
+    "no relocation support",
+    "must have existing right to work in the eu",
+    "unable to sponsor work permits",
+    "does not sponsor work permits",
+    "eu work permit required",
+    "must already have a valid work permit",
+    "no visa support available",
+    "cannot provide work permit sponsorship"
+  ],
+
+  "positive_sponsorship_phrases": [
+    "we sponsor",
+    "we do provide visa sponsorship",
+    "provide visa sponsorship",
+    "sponsorship is available",
+    "sponsorship available",
+    "will sponsor",
+    "open to sponsoring",
+    "open to candidates requiring sponsorship",
+    "h-1b sponsorship provided",
+    "visa sponsorship provided",
+    "sponsor visas",
+    "sponsor employment visas",
+    "able to sponsor",
+    "we provide relocation support",
+    "relocation assistance provided",
+    "eu blue card sponsorship",
+    "we sponsor work permits",
+    "visa and relocation support provided",
+    "we support work permit applications",
+    "open to non-eu candidates"
+  ]
+}

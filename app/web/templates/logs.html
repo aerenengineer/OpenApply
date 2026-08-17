@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Logs - OpenApply{% endblock %}
+{% block content %}
+<h2 class="mb-3">Logs</h2>
+<p class="text-muted small">Last 200 lines each. Passwords, API keys, tokens, and cookies are never
+  logged (see <code>app/utils/logger.py</code>). Full files live in <code>user_data/logs/</code>.</p>
+
+<div class="card mb-4">
+  <div class="card-header">Action Log (audit trail)</div>
+  <div class="card-body oa-mono" style="max-height: 400px; overflow-y: auto; white-space: pre-wrap; font-size: 0.78rem;">
+    {% for line in actions_log %}{{ line }}
+{% else %}(empty){% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">App Log</div>
+  <div class="card-body oa-mono" style="max-height: 400px; overflow-y: auto; white-space: pre-wrap; font-size: 0.78rem;">
+    {% for line in app_log %}{{ line }}
+{% else %}(empty){% endfor %}
+  </div>
+</div>
+{% endblock %}

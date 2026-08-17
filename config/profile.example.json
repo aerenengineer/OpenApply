@@ -1,0 +1,62 @@
+{
+  "first_name": "",
+  "last_name": "",
+  "email": "",
+  "phone": "",
+  "country": "Turkey",
+  "city": "",
+  "linkedin": "",
+  "github": "",
+  "portfolio": "",
+
+  "require_sponsorship": true,
+  "authorized_to_work_in_us": false,
+  "us_citizen": false,
+  "authorized_to_work_in_eu": false,
+  "eu_citizen": false,
+  "willing_to_relocate": true,
+
+  "education": [
+    {
+      "degree": "",
+      "field_of_study": "",
+      "school": "",
+      "start_year": null,
+      "end_year": null,
+      "gpa": null
+    }
+  ],
+
+  "experience": [
+    {
+      "company": "",
+      "title": "",
+      "location": "",
+      "start_date": "",
+      "end_date": "",
+      "bullets": [],
+      "technologies": []
+    }
+  ],
+
+  "skills": [],
+
+  "projects": [
+    {
+      "name": "",
+      "description": "",
+      "technologies": [],
+      "url": ""
+    }
+  ],
+
+  "preferred_roles": [
+    "Embedded Systems Engineer",
+    "Embedded Software Engineer",
+    "Firmware Engineer",
+    "Electrical Engineer",
+    "Robotics Engineer"
+  ],
+  "preferred_locations": [],
+  "minimum_salary": null
+}

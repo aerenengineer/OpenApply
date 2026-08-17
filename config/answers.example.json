@@ -1,0 +1,18 @@
+{
+  "_comment": "Canonical screening answers. These back LOCKED FACT fields and repeated screening questions. Never guessed by the AI — only these values (and config/profile.json) are used to answer sensitive questions. Copy this file to answers.json and edit.",
+
+  "require_sponsorship": true,
+  "us_citizen": false,
+  "authorized_to_work_in_us": false,
+  "willing_to_relocate": true,
+
+  "how_did_you_hear": "Company careers page",
+
+  "eeo": {
+    "_comment": "Only fill these in if you want the agent to answer EEO/demographic questions automatically. Leave the section absent or empty to force USER_ACTION_REQUIRED on every demographic question — the agent will never guess these on your behalf.",
+    "gender": null,
+    "race_ethnicity": null,
+    "veteran_status": null,
+    "disability_status": null
+  }
+}

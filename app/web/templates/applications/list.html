@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}Applications - OpenApply{% endblock %}
+{% block content %}
+<h2 class="mb-3">Applications</h2>
+
+<div class="mb-3">
+  <a href="/applications" class="btn btn-sm {% if not current_status %}btn-secondary{% else %}btn-outline-secondary{% endif %}">All</a>
+  {% for s in statuses %}
+  <a href="/applications?status={{ s }}" class="btn btn-sm {% if current_status == s %}btn-secondary{% else %}btn-outline-secondary{% endif %}">{{ s.replace('_',' ')|title }}</a>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+      <tbody>
+      {% for a in applications %}
+        <tr>
+          <td>{{ a.job_company }}</td>
+          <td class="oa-truncate">{{ a.job_title }}</td>
+          <td>{{ m.application_status_badge(a.status) }}</td>
+          <td class="text-muted small">{{ a.updated_at }}</td>
+          <td><a href="/applications/{{ a.id }}" class="btn btn-sm btn-outline-primary">Details</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-5">No applications yet - prepare one from a job's detail page.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}OpenApply{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/css/app.css" rel="stylesheet">
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+<div class="d-flex" id="app-shell">
+  <nav class="oa-sidebar d-flex flex-column flex-shrink-0 p-3">
+    <a href="/dashboard" class="d-flex align-items-center mb-3 text-decoration-none">
+      <span class="fs-4 fw-bold text-white">OpenApply</span>
+    </a>
+    <hr class="text-secondary">
+    <ul class="nav nav-pills flex-column mb-auto">
+      {% set nav_items = [
+        ("/dashboard", "Dashboard"),
+        ("/jobs", "Jobs"),
+        ("/discover", "Discover"),
+        ("/applications", "Applications"),
+        ("/resume", "Resume"),
+        ("/profile", "Profile"),
+        ("/answers", "Answers"),
+        ("/sponsorship", "Visa / Sponsorship"),
+        ("/settings", "Settings"),
+        ("/logs", "Logs"),
+        ("/about", "About"),
+      ] %}
+      {% for href, label in nav_items %}
+      <li class="nav-item">
+        <a href="{{ href }}" class="nav-link {% if request.url.path.startswith(href) %}active{% else %}text-white-50{% endif %}">
+          {{ label }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <hr class="text-secondary">
+    <div class="text-white-50 small">OpenApply v{{ APP_VERSION }}</div>
+  </nav>
+
+  <main class="oa-main flex-grow-1">
+    <div class="container-fluid py-4 px-4">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

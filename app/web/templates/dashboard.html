@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}Dashboard - OpenApply{% endblock %}
+{% block content %}
+
+{% if just_onboarded %}
+<div class="alert alert-success">Profile set up. Click <strong>Find Jobs</strong> below to start discovering postings.</div>
+{% endif %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">Dashboard</h2>
+  <div>
+    <a href="/discover" class="btn btn-primary">Find Jobs</a>
+    <a href="/jobs?status=SHORTLISTED" class="btn btn-outline-secondary">View Matches</a>
+    <a href="/applications" class="btn btn-outline-secondary">Applications</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card oa-stat-card h-100"><div class="card-body">
+      <div class="text-muted small">Jobs Found</div>
+      <div class="fs-3 fw-bold">{{ stats.total }}</div>
+      <div class="text-muted small">{{ stats.discovered_today }} today</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card oa-stat-card h-100"><div class="card-body">
+      <div class="text-muted small">Shortlisted</div>
+      <div class="fs-3 fw-bold">{{ stats.shortlisted }}</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card oa-stat-card h-100"><div class="card-body">
+      <div class="text-muted small">Ready to Apply</div>
+      <div class="fs-3 fw-bold">{{ stats.ready_to_apply }}</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card oa-stat-card h-100"><div class="card-body">
+      <div class="text-muted small">Applied</div>
+      <div class="fs-3 fw-bold">{{ stats.applied }}</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Top Matches</span>
+        <a href="/jobs" class="small">View all jobs →</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+          <thead><tr><th>Title</th><th>Company</th><th>Location</th><th>Match</th><th>Sponsorship</th><th></th></tr></thead>
+          <tbody>
+          {% for job in stats.top_jobs %}
+            <tr>
+              <td class="oa-truncate">{{ job.title }}</td>
+              <td>{{ job.company }}</td>
+              <td class="text-muted small">{{ job.location or "-" }}</td>
+              <td>{{ m.match_badge(job.match_score) }}</td>
+              <td>{{ m.sponsorship_badge(job.sponsorship_status) }}</td>
+              <td><a href="/jobs/{{ job.id }}" class="btn btn-sm btn-outline-primary">Details</a></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-4">No jobs yet - click "Find Jobs" to get started.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-header">Sponsorship Breakdown</div>
+      <div class="card-body">
+        {% for status, count in stats.sponsorship.items() %}
+        <div class="d-flex justify-content-between mb-2">
+          {{ m.sponsorship_badge(status) }} <span>{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">Application Pipeline</div>
+      <div class="card-body">
+        {% for status, count in app_status_counts.items() %}
+        <div class="d-flex justify-content-between mb-2">
+          {{ m.application_status_badge(status) }} <span>{{ count }}</span>
+        </div>
+        {% else %}
+        <div class="text-muted small">No applications yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

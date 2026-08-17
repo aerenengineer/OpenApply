@@ -1,0 +1,30 @@
+{
+  "_comment": "Resume-specific presentation data. Contact info and LOCKED facts always come from config/profile.json - this file only adds resume-tailoring metadata (per-track summaries, bullet keyword tags) on top of REAL content. Copy to master_resume.json and fill in with your own real experience. If this file is absent, resume_builder falls back to building a plain resume straight from profile.json. Never add an entry, bullet, technology or metric here that isn't true.",
+
+  "summary_variants": {
+    "embedded": "",
+    "robotics": "",
+    "electrical": "",
+    "controls": ""
+  },
+
+  "education": [],
+
+  "experience": [
+    {
+      "company": "",
+      "title": "",
+      "location": "",
+      "start_date": "",
+      "end_date": "",
+      "bullets": [
+        { "text": "", "keywords": [] }
+      ],
+      "technologies": []
+    }
+  ],
+
+  "skills": [],
+
+  "projects": []
+}

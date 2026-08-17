@@ -1,0 +1,48 @@
+{% macro match_badge(score) -%}
+  {%- if score is none -%}
+    <span class="badge text-bg-secondary oa-badge-match">-</span>
+  {%- else -%}
+    {%- if score >= 75 -%}{% set cls = "text-bg-success" %}
+    {%- elif score >= 50 -%}{% set cls = "text-bg-warning" %}
+    {%- else -%}{% set cls = "text-bg-secondary" %}{%- endif -%}
+    <span class="badge {{ cls }} oa-badge-match">{{ score }}% Match</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro sponsorship_badge(status) -%}
+  {%- set colors = {
+    "CONFIRMED": "text-bg-success", "LIKELY": "text-bg-info",
+    "UNKNOWN": "text-bg-secondary", "UNLIKELY": "text-bg-warning", "NO": "text-bg-danger"
+  } -%}
+  <span class="badge {{ colors.get(status, 'text-bg-secondary') }}">{{ status or "UNKNOWN" }}</span>
+{%- endmacro %}
+
+{% macro job_status_badge(status) -%}
+  {%- set colors = {
+    "NEW": "text-bg-primary", "REVIEWED": "text-bg-secondary", "SHORTLISTED": "text-bg-info",
+    "READY_TO_APPLY": "text-bg-warning", "WAITING_USER": "text-bg-warning",
+    "APPLIED": "text-bg-success", "ARCHIVED": "text-bg-secondary"
+  } -%}
+  <span class="badge {{ colors.get(status, 'text-bg-secondary') }}">{{ status }}</span>
+{%- endmacro %}
+
+{% macro application_status_badge(status) -%}
+  {%- set colors = {
+    "SAVED": "text-bg-secondary", "PREPARING": "text-bg-warning", "READY": "text-bg-info",
+    "APPLIED": "text-bg-primary", "PHONE_SCREEN": "text-bg-info", "INTERVIEW": "text-bg-info",
+    "TECHNICAL_INTERVIEW": "text-bg-info", "OFFER": "text-bg-success",
+    "REJECTED": "text-bg-danger", "WITHDRAWN": "text-bg-secondary"
+  } -%}
+  <span class="badge {{ colors.get(status, 'text-bg-secondary') }}">{{ status.replace('_', ' ') }}</span>
+{%- endmacro %}
+
+{% macro risk_badge(tier) -%}
+  {%- set colors = {
+    "SAFE_AUTOFILL": "text-bg-success", "LOW_RISK": "text-bg-success",
+    "PROFILE_FACT": "text-bg-info", "LOCKED_FACT": "text-bg-warning",
+    "AI_ASSISTED": "text-bg-info", "CONTEXTUAL": "text-bg-info",
+    "DEMOGRAPHIC": "text-bg-danger", "USER_CONFIRMATION_REQUIRED": "text-bg-danger",
+    "UNKNOWN": "text-bg-secondary"
+  } -%}
+  <span class="badge {{ colors.get(tier, 'text-bg-secondary') }}">{{ tier }}</span>
+{%- endmacro %}

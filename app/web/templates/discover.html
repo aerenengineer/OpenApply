@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Discover - OpenApply{% endblock %}
+{% block content %}
+<h2 class="mb-3">Discover Jobs</h2>
+
+<div class="card mb-4">
+  <div class="card-body d-flex justify-content-between align-items-center">
+    <div>
+      <p class="mb-1">Runs discovery across all enabled providers, then analyzes and shortlists new jobs.</p>
+      <p class="text-muted small mb-0" id="run-detail">
+        {% if last_run %}Last run: {{ last_run.status }} - {{ last_run.detail }}{% else %}Never run yet.{% endif %}
+      </p>
+    </div>
+    <form action="/discover/run" method="post">
+      <button class="btn btn-primary" id="run-btn">Run Discovery</button>
+    </form>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header">Providers</div>
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr><th>Provider</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for p in providers %}
+        <tr><td>{{ p.name }}</td><td><span class="badge text-bg-secondary">{{ p.status }}</span></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Companies ({{ catalog_count }} built-in + {{ custom_companies|length }} custom)</div>
+  <div class="card-body">
+    <p class="text-muted small">The built-in catalog ships with OpenApply and can't be edited here.
+      Add your own companies below - they're saved to <code>user_data/custom_companies.json</code>.</p>
+
+    <form action="/discover/companies/add" method="post" class="row g-2 mb-3">
+      <div class="col-md-3"><input class="form-control form-control-sm" name="name" placeholder="Company name" required></div>
+      <div class="col-md-3">
+        <select class="form-select form-select-sm" name="provider_type" required>
+          <option value="greenhouse">Greenhouse</option>
+          <option value="lever">Lever</option>
+          <option value="ashby">Ashby</option>
+          <option value="smartrecruiters">SmartRecruiters</option>
+          <option value="company_careers">Company careers page</option>
+        </select>
+      </div>
+      <div class="col-md-3"><input class="form-control form-control-sm" name="ats_identifier" placeholder="ATS token"></div>
+      <div class="col-md-2"><input class="form-control form-control-sm" name="careers_url" placeholder="Careers URL (if careers page)"></div>
+      <div class="col-md-1"><button class="btn btn-sm btn-outline-primary w-100">Add</button></div>
+    </form>
+
+    <table class="table table-sm">
+      <tbody>
+      {% for c in custom_companies %}
+        <tr>
+          <td>{{ c.name }}</td>
+          <td class="text-muted small">{{ c.greenhouse_token or c.lever_token or c.ashby_token or c.smartrecruiters_token or "-" }}</td>
+          <td>
+            <form action="/discover/companies/{{ loop.index0 }}/remove" method="post">
+              <button class="btn btn-sm btn-outline-danger">Remove</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td class="text-muted">No custom companies added yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const jobId = params.get("job_id");
+  if (jobId) {
+    document.getElementById("run-btn").disabled = true;
+    document.getElementById("run-btn").innerText = "Running...";
+    const poll = setInterval(async () => {
+      const res = await fetch(`/discover/status/${jobId}`);
+      const data = await res.json();
+      document.getElementById("run-detail").innerText = `${data.status}: ${data.detail || ""}`;
+      if (data.status === "DONE" || data.status === "ERROR") {
+        clearInterval(poll);
+        setTimeout(() => window.location.href = "/discover", 1200);
+      }
+    }, 2000);
+  }
+</script>
+{% endblock %}

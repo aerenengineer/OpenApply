@@ -1,0 +1,45 @@
+:root {
+  --oa-sidebar-bg: #1c2333;
+}
+
+body {
+  background-color: #f5f6f8;
+}
+
+.oa-sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background-color: var(--oa-sidebar-bg);
+}
+
+.oa-sidebar .nav-link.active {
+  background-color: #3a4a7a;
+}
+
+.oa-sidebar .nav-link:hover {
+  color: #fff !important;
+}
+
+.oa-main {
+  min-width: 0;
+}
+
+.oa-stat-card {
+  border-radius: 0.5rem;
+}
+
+.oa-badge-match {
+  font-size: 0.85rem;
+}
+
+.oa-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.oa-truncate {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

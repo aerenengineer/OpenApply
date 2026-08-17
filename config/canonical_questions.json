@@ -1,0 +1,89 @@
+{
+  "_comment": "Maps known phrasings of screening questions to a canonical key. field_mapper/screening use this plus fuzzy matching. LOCKED fields must resolve to config/profile.json or config/answers.json - the AI is never allowed to free-answer them.",
+
+  "require_sponsorship": {
+    "locked": true,
+    "variants": [
+      "Will you now or in the future require sponsorship for employment visa status?",
+      "Do you require employment visa sponsorship?",
+      "Will you require visa sponsorship now or in the future?",
+      "Do you now or will you in the future require sponsorship for an employment visa?",
+      "Will you require visa sponsorship to work in the United States?",
+      "Do you now, or will you in the future, require sponsorship for employment visa status (e.g., H-1B visa status)?",
+      "Are you legally authorized to work in the United States without sponsorship?"
+    ]
+  },
+  "us_citizen": {
+    "locked": true,
+    "variants": [
+      "Are you a US citizen?",
+      "Are you a United States citizen?",
+      "Are you a citizen of the United States?"
+    ]
+  },
+  "authorized_to_work_in_us": {
+    "locked": true,
+    "variants": [
+      "Are you authorized to work in the United States?",
+      "Are you legally authorized to work in the US?",
+      "Are you currently authorized to work lawfully in the United States for any employer?",
+      "Do you have unrestricted authorization to work in the United States?"
+    ]
+  },
+  "eu_citizen": {
+    "locked": true,
+    "variants": [
+      "Are you an EU citizen?",
+      "Are you a citizen of the European Union?",
+      "Are you a citizen of an EU member state?"
+    ]
+  },
+  "authorized_to_work_in_eu": {
+    "locked": true,
+    "variants": [
+      "Are you authorized to work in the EU?",
+      "Are you legally authorized to work in the European Union?",
+      "Do you have the right to work in the EU?",
+      "Do you have an existing work permit for the EU?"
+    ]
+  },
+  "willing_to_relocate": {
+    "locked": true,
+    "variants": [
+      "Are you willing to relocate?",
+      "Are you willing to relocate for this position?",
+      "Would you be willing to relocate to [location]?"
+    ]
+  },
+  "salary_expectation": {
+    "locked": false,
+    "variants": [
+      "What are your salary expectations?",
+      "What is your desired salary?",
+      "What is your expected compensation?",
+      "Desired salary range"
+    ]
+  },
+  "why_this_company": {
+    "locked": false,
+    "contextual": true,
+    "variants": [
+      "Why do you want to work here?",
+      "Why are you interested in this role?",
+      "Why do you want to join [company]?"
+    ]
+  },
+  "relevant_experience": {
+    "locked": false,
+    "contextual": true,
+    "variants": [
+      "Describe your relevant experience.",
+      "Tell us about your relevant experience for this role.",
+      "Summarize your experience related to this position."
+    ]
+  },
+  "gender": { "locked": true, "demographic": true, "variants": ["Gender", "Gender Identity"] },
+  "race_ethnicity": { "locked": true, "demographic": true, "variants": ["Race", "Ethnicity", "Race/Ethnicity"] },
+  "veteran_status": { "locked": true, "demographic": true, "variants": ["Veteran Status", "Are you a protected veteran?"] },
+  "disability_status": { "locked": true, "demographic": true, "variants": ["Disability Status", "Do you have a disability?"] }
+}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}Jobs - OpenApply{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Jobs</h2>
+  <form action="/jobs/shortlist-run" method="post">
+    <button class="btn btn-outline-secondary btn-sm">Re-run shortlist threshold</button>
+  </form>
+</div>
+
+<div class="mb-3">
+  <a href="/jobs" class="btn btn-sm {% if not current_status %}btn-secondary{% else %}btn-outline-secondary{% endif %}">All</a>
+  {% for s in status_filters %}
+  <a href="/jobs?status={{ s }}" class="btn btn-sm {% if current_status == s %}btn-secondary{% else %}btn-outline-secondary{% endif %}">{{ s.replace('_', ' ')|title }}</a>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead><tr><th>Title</th><th>Company</th><th>Location</th><th>Match</th><th>Sponsorship</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for job in jobs %}
+        <tr>
+          <td class="oa-truncate">{{ job.title }}</td>
+          <td>{{ job.company }}</td>
+          <td class="text-muted small">{{ job.location or "-" }}</td>
+          <td>{{ m.match_badge(job.match_score) }}</td>
+          <td>{{ m.sponsorship_badge(job.sponsorship_status) }}</td>
+          <td>{{ m.job_status_badge(job.status) }}</td>
+          <td><a href="/jobs/{{ job.id }}" class="btn btn-sm btn-outline-primary">Details</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-5">No jobs match this filter.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

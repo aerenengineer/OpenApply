@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Error - OpenApply{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-center" style="min-height: 70vh;">
+  <div class="text-center">
+    <h1 class="display-6">{{ status_code }}</h1>
+    <p class="text-muted">{{ detail }}</p>
+    <a href="/dashboard" class="btn btn-primary mt-2">Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

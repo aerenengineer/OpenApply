@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}Application - OpenApply{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h2 class="mb-0">{{ job.title }}</h2>
+    <div class="text-muted">{{ job.company }} · <a href="/jobs/{{ job.id }}">View job →</a></div>
+  </div>
+  {{ m.application_status_badge(application.status) }}
+</div>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card mb-3">
+      <div class="card-header">Materials</div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Resume:</strong>
+          {% if application.resume_path %}{{ application.resume_path }}{% else %}not generated yet{% endif %}
+        </p>
+        <p class="mb-0"><strong>Cover letter:</strong>
+          {% if application.cover_letter_path %}{{ application.cover_letter_path }}{% else %}not generated yet{% endif %}
+        </p>
+      </div>
+    </div>
+
+    <div class="card mb-3" id="fill-status">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Assisted Fill</span>
+        <form action="/applications/{{ application.id }}/launch" method="post">
+          <button class="btn btn-sm btn-primary">Launch Assisted Fill</button>
+        </form>
+      </div>
+      <div class="card-body">
+        <p class="text-muted small mb-2">Opens a real, visible browser window, fills what it can
+          confidently answer from your profile, and stops before Submit. Nothing is ever submitted
+          automatically - review the filled fields below, then submit yourself in the browser
+          window.</p>
+
+        {% if filled_fields %}
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead><tr><th>Label</th><th>Field</th><th>Risk</th><th>Resolution</th><th>Filled</th></tr></thead>
+            <tbody>
+            {% for f in filled_fields %}
+              <tr>
+                <td class="oa-truncate">{{ f.label }}</td>
+                <td class="small text-muted">{{ f.canonical_key or "-" }}</td>
+                <td>{{ m.risk_badge(f.risk_tier) }}</td>
+                <td class="small">{{ f.resolution }}</td>
+                <td>{% if f.filled %}✅{% else %}—{% endif %}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+
+        {% if unknown_questions %}
+        <div class="alert alert-warning mt-2 mb-0">
+          <strong>{{ unknown_questions|length }} field(s) need your attention</strong> in the open browser window:
+          <ul class="mb-0">{% for q in unknown_questions %}<li>{{ q }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+
+        {% if not filled_fields and not unknown_questions %}
+        <p class="text-muted small mb-0">Not launched yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card mb-3">
+      <div class="card-header">Status</div>
+      <div class="card-body">
+        <form action="/applications/{{ application.id }}/status" method="post" class="d-flex gap-2">
+          <select name="status" class="form-select">
+            {% for s in statuses %}
+            <option value="{{ s }}" {% if s == application.status %}selected{% endif %}>{{ s.replace('_',' ')|title }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-outline-primary">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Notes</div>
+      <div class="card-body">
+        <form action="/applications/{{ application.id }}/notes" method="post">
+          <textarea class="form-control mb-2" name="notes" rows="5">{{ application.notes or "" }}</textarea>
+          <button class="btn btn-outline-primary btn-sm">Save Notes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if bg_job and bg_job.status == "RUNNING" %}
+<script>
+  setTimeout(() => window.location.reload(), 3000);
+</script>
+{% endif %}
+{% endblock %}

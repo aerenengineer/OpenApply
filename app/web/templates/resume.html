@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Resume - OpenApply{% endblock %}
+{% block content %}
+<h2 class="mb-3">Resume</h2>
+
+<div class="card mb-4">
+  <div class="card-header">Master Resume</div>
+  <div class="card-body">
+    {% if master %}
+    <p class="mb-2"><strong>Skills:</strong> {{ master.skills|join(', ') if master.skills else '(none yet)' }}</p>
+    <p class="mb-2"><strong>Experience entries:</strong> {{ master.experience|length }}</p>
+    <p class="mb-3"><strong>Education entries:</strong> {{ master.education|length }}</p>
+    <div class="d-flex gap-2">
+      <a href="/resume/download/master.docx" class="btn btn-outline-primary btn-sm">Download DOCX</a>
+      <a href="/resume/download/master.pdf" class="btn btn-outline-primary btn-sm">Download PDF</a>
+      <a href="/resume/download/master.md" class="btn btn-outline-secondary btn-sm">Download Markdown</a>
+      {% if not has_master_file %}
+      <form action="/resume/save-as-master" method="post"><button class="btn btn-outline-secondary btn-sm">Save as master_resume.json</button></form>
+      {% endif %}
+    </div>
+    {% if not has_master_file %}
+    <p class="text-muted small mt-2 mb-0">Built on the fly from your Profile (no
+      user_data/resumes/master_resume.json yet) - click above to materialize it if you want
+      per-track summaries or bullet keyword tags.</p>
+    {% endif %}
+    {% else %}
+    <p class="text-muted mb-0">No profile data yet - complete onboarding or fill in the <a href="/profile">Profile</a> page first.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Tailored Resumes (per application)</div>
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Company</th><th>Job</th><th>Downloads</th></tr></thead>
+      <tbody>
+      {% for g in generated %}
+        <tr>
+          <td>{{ g.company }}</td>
+          <td>{{ g.job }}</td>
+          <td>
+            {% for ext, fname in g.files.items() %}
+            <a href="/resume/download/{{ g.company }}/{{ g.job }}/{{ fname }}" class="btn btn-sm btn-outline-secondary me-1">{{ ext|upper }}</a>
+            {% endfor %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3" class="text-center text-muted py-4">None generated yet - use "Prepare Application" from a job's page.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

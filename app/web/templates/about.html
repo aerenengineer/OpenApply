@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}About - OpenApply{% endblock %}
+{% block content %}
+<h2 class="mb-3">About OpenApply</h2>
+<p class="lead">Open-source, local-first AI job application copilot.</p>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <p>OpenApply runs entirely on your computer. Your resume, contact info, work authorization
+      answers, and application history are stored in <code>user_data/</code> and are never uploaded
+      anywhere by default. If you enable an AI provider, only job-description text and your
+      confirmed profile data are sent to it - never full logs, never credentials.</p>
+    <p class="mb-0">OpenApply never fabricates a skill, employer, degree, or achievement; never
+      guesses citizenship/work authorization/sponsorship/clearance/EEO answers; never bypasses a
+      CAPTCHA; and never auto-submits a LinkedIn or Indeed application, in any mode.</p>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h6>Version</h6><p class="mb-0">OpenApply v{{ APP_VERSION }}</p>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h6>License</h6><p class="mb-0">MIT</p>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h6>Source</h6><p class="mb-0">See <code>README.md</code> in the repository.</p>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

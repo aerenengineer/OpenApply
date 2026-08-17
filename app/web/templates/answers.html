@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Answers - OpenApply{% endblock %}
+{% block content %}
+<h2 class="mb-3">Reusable Answers</h2>
+<p class="text-muted">Canonical answers reused across screening questions - matched via
+  <code>app/application_engine/screening.py</code>'s canonical question matcher.</p>
+
+<form action="/answers" method="post">
+  <div class="card mb-3">
+    <div class="card-header">General</div>
+    <div class="card-body row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Salary expectation</label>
+        <input class="form-control" name="salary_expectation" value="{{ answers.salary_expectation or '' }}" placeholder="e.g. $110,000 USD/year">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">How did you hear about us?</label>
+        <input class="form-control" name="how_did_you_hear" value="{{ answers.how_did_you_hear or '' }}" placeholder="e.g. Company careers page">
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">EEO / Demographic (optional)</div>
+    <div class="card-body">
+      <p class="text-muted small">Leave any of these blank to have OpenApply always stop and ask
+        rather than answer automatically - it will never guess a demographic answer.</p>
+      <div class="row g-3">
+        <div class="col-md-3"><label class="form-label">Gender</label><input class="form-control" name="gender" value="{{ eeo.gender or '' }}"></div>
+        <div class="col-md-3"><label class="form-label">Race/Ethnicity</label><input class="form-control" name="race_ethnicity" value="{{ eeo.race_ethnicity or '' }}"></div>
+        <div class="col-md-3"><label class="form-label">Veteran status</label><input class="form-control" name="veteran_status" value="{{ eeo.veteran_status or '' }}"></div>
+        <div class="col-md-3"><label class="form-label">Disability status</label><input class="form-control" name="disability_status" value="{{ eeo.disability_status or '' }}"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary">Save Answers</button>
+</form>
+{% endblock %}

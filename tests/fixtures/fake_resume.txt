@@ -1,0 +1,19 @@
+Jordan Rivera
+jordan.rivera@example.com | +1 415-555-0134 | linkedin.com/in/jordanrivera | github.com/jordanrivera | jordanrivera.dev
+
+SUMMARY
+Backend engineer focused on distributed systems and developer tooling.
+
+EDUCATION
+B.S. Computer Science, State University, 2018-2022
+
+EXPERIENCE
+Backend Engineer, Widget Corp, Remote, Jan 2022 - Present
+- Built a Go-based event pipeline processing 2M events/day
+- Designed REST APIs consumed by 3 internal teams
+
+SKILLS
+Python, Go, PostgreSQL, Kubernetes, Docker, gRPC, AWS, Git
+
+PROJECTS
+Task queue library - Open-source Python async task queue with retry policies

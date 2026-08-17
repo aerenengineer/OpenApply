@@ -1,0 +1,27 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+
+# All personal/generated user data lives under user_data/ - never commit any
+# of it. See user_data/README.md for what lives here and why.
+user_data/*
+!user_data/.gitkeep
+!user_data/README.md
+
+# Belt-and-suspenders: never commit these file types anywhere in the repo,
+# in case a future feature writes them outside user_data/ by mistake.
+*.db
+*.sqlite
+*.sqlite3
+outputs/
+screenshots/errors/
+logs/
+browser_profile/

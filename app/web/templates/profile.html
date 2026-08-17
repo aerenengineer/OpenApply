@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Profile - OpenApply{% endblock %}
+{% block content %}
+<h2 class="mb-3">Profile</h2>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+<form action="/profile" method="post">
+  <div class="card mb-3">
+    <div class="card-header">Contact</div>
+    <div class="card-body row g-3">
+      <div class="col-md-6"><label class="form-label">First name</label><input class="form-control" name="first_name" value="{{ profile.first_name or '' }}"></div>
+      <div class="col-md-6"><label class="form-label">Last name</label><input class="form-control" name="last_name" value="{{ profile.last_name or '' }}"></div>
+      <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" name="email" value="{{ profile.email or '' }}"></div>
+      <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ profile.phone or '' }}"></div>
+      <div class="col-md-6"><label class="form-label">City</label><input class="form-control" name="city" value="{{ profile.city or '' }}"></div>
+      <div class="col-md-6"><label class="form-label">Country</label><input class="form-control" name="country" value="{{ profile.country or '' }}"></div>
+      <div class="col-12"><label class="form-label">Headline</label><input class="form-control" name="headline" value="{{ profile.headline or '' }}"></div>
+      <div class="col-md-4"><label class="form-label">LinkedIn</label><input class="form-control" name="linkedin" value="{{ profile.linkedin or '' }}"></div>
+      <div class="col-md-4"><label class="form-label">GitHub</label><input class="form-control" name="github" value="{{ profile.github or '' }}"></div>
+      <div class="col-md-4"><label class="form-label">Portfolio</label><input class="form-control" name="portfolio" value="{{ profile.portfolio or '' }}"></div>
+      <div class="col-12"><label class="form-label">Skills (comma-separated)</label>
+        <textarea class="form-control" name="skills" rows="2">{{ profile.skills|join(', ') if profile.skills else '' }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Education, Experience & Projects</div>
+    <div class="card-body">
+      <p class="text-muted small">Structured JSON editor - each entry becomes a resume/answer-engine
+        source of truth (see Answers page for how it's used as evidence). Never fabricated by
+        OpenApply; only what you write here.</p>
+      <textarea class="form-control oa-mono" name="structured_json" rows="16">{{ structured_json }}</textarea>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Save Profile</button>
+  <a href="/sponsorship" class="btn btn-outline-secondary">Edit work authorization →</a>
+</form>
+{% endblock %}

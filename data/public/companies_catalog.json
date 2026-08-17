@@ -1,0 +1,65 @@
+{
+  "_comment": "Target company list for ATS-based discovery (Greenhouse / Lever / Ashby / SmartRecruiters have no public 'search all companies' endpoint, so discovery is driven by a company list you maintain here). Copy this file to companies.json and edit it - add/remove companies freely.",
+  "_verification_note": "Every entry below was LIVE-VERIFIED by calling the real public ATS API for that token and confirming it returned at least one open posting (verified_job_count). The original 28 US-focused entries were verified on 2026-08-10; the 'eu_*' categories were added and verified on 2026-08-11 when the scan was expanded to the EU (target_regions in config/settings.json). Job boards change constantly - companies migrate ATS providers, close boards, or rename tokens - so treat this as a good starting seed, not a permanent guarantee. A stale/wrong token just 404s and gets skipped with a logged warning; it never produces fake job data. Re-verify periodically with a script like the one described in README 'Keeping companies.json fresh'.",
+  "_how_to_find_tokens": [
+    "Greenhouse: visit the company's careers page. If it redirects to boards.greenhouse.io/<TOKEN> or embeds a Greenhouse job board, <TOKEN> is the greenhouse_token.",
+    "Lever: careers pages on jobs.lever.co/<TOKEN> use that TOKEN as lever_token.",
+    "Ashby: careers pages on jobs.ashbyhq.com/<TOKEN> use that TOKEN as ashby_token.",
+    "SmartRecruiters: careers pages on careers.smartrecruiters.com/<TOKEN> use that TOKEN as smartrecruiters_token.",
+    "Fastest sanity check for any guess: paste the matching API URL from app/providers/*.py directly into a browser - a real token returns JSON with a jobs/postings list, a wrong one 404s."
+  ],
+  "companies": [
+    { "name": "Figure AI", "category": "robotics", "greenhouse_token": "figureai", "verified": true, "verified_job_count": 127, "last_verified": "2026-08-10" },
+    { "name": "Nuro", "category": "robotics", "greenhouse_token": "nuro", "verified": true, "verified_job_count": 102, "last_verified": "2026-08-10" },
+    { "name": "Waymo", "category": "robotics", "greenhouse_token": "waymo", "verified": true, "verified_job_count": 400, "last_verified": "2026-08-10" },
+    { "name": "Agility Robotics", "category": "robotics", "greenhouse_token": "agilityrobotics", "verified": true, "verified_job_count": 59, "last_verified": "2026-08-10" },
+    { "name": "Apptronik", "category": "robotics", "greenhouse_token": "apptronik", "verified": true, "verified_job_count": 83, "last_verified": "2026-08-10" },
+    { "name": "Nimble Robotics", "category": "robotics", "greenhouse_token": "nimblerobotics", "verified": true, "verified_job_count": 28, "last_verified": "2026-08-10" },
+    { "name": "Path Robotics", "category": "robotics", "greenhouse_token": "pathrobotics", "verified": true, "verified_job_count": 51, "last_verified": "2026-08-10" },
+    { "name": "Formic", "category": "robotics", "greenhouse_token": "formic", "verified": true, "verified_job_count": 41, "last_verified": "2026-08-10" },
+    { "name": "Piaggio Fast Forward", "category": "robotics", "greenhouse_token": "piaggiofastforward", "verified": true, "verified_job_count": 3, "last_verified": "2026-08-10" },
+    { "name": "Zipline", "category": "robotics", "greenhouse_token": "flyzipline", "verified": true, "verified_job_count": 263, "last_verified": "2026-08-10" },
+
+    { "name": "Anduril Industries", "category": "aerospace_defense", "greenhouse_token": "andurilindustries", "verified": true, "verified_job_count": 2188, "last_verified": "2026-08-10" },
+    { "name": "Archer Aviation", "category": "aerospace_defense", "greenhouse_token": "archer", "verified": true, "verified_job_count": 1, "last_verified": "2026-08-10" },
+    { "name": "Astranis", "category": "aerospace_defense", "greenhouse_token": "astranis", "verified": true, "verified_job_count": 85, "last_verified": "2026-08-10" },
+    { "name": "Varda Space Industries", "category": "aerospace_defense", "greenhouse_token": "vardaspace", "verified": true, "verified_job_count": 101, "last_verified": "2026-08-10" },
+    { "name": "Epirus", "category": "aerospace_defense", "greenhouse_token": "epirus", "verified": true, "verified_job_count": 36, "last_verified": "2026-08-10" },
+    { "name": "Relativity Space", "category": "aerospace_defense", "greenhouse_token": "relativity", "verified": true, "verified_job_count": 362, "last_verified": "2026-08-10" },
+
+    { "name": "Torc Robotics", "category": "autonomous_vehicles", "greenhouse_token": "torcrobotics", "verified": true, "verified_job_count": 62, "last_verified": "2026-08-10" },
+    { "name": "Kodiak Robotics", "category": "autonomous_vehicles", "greenhouse_token": "kodiak", "verified": true, "verified_job_count": 68, "last_verified": "2026-08-10" },
+
+    { "name": "Formlabs", "category": "electrical_hardware", "greenhouse_token": "formlabs", "verified": true, "verified_job_count": 201, "last_verified": "2026-08-10" },
+    { "name": "Fictiv", "category": "electrical_hardware", "greenhouse_token": "fictiv", "verified": true, "verified_job_count": 93, "last_verified": "2026-08-10" },
+    { "name": "Redwood Materials", "category": "electrical_hardware", "greenhouse_token": "redwoodmaterials", "verified": true, "verified_job_count": 143, "last_verified": "2026-08-10" },
+    { "name": "Bosch Group", "category": "electrical_hardware", "smartrecruiters_token": "BoschGroup", "verified": true, "verified_job_count": 100, "last_verified": "2026-08-10" },
+
+    { "name": "Samsara", "category": "iot", "greenhouse_token": "samsara", "verified": true, "verified_job_count": 281, "last_verified": "2026-08-10" },
+    { "name": "Verkada", "category": "iot", "greenhouse_token": "verkada", "verified": true, "verified_job_count": 283, "last_verified": "2026-08-10" },
+    { "name": "SmartRent", "category": "iot", "greenhouse_token": "smartrent", "verified": true, "verified_job_count": 7, "last_verified": "2026-08-10" },
+    { "name": "Latch", "category": "iot", "lever_token": "latch", "verified": true, "verified_job_count": 2, "last_verified": "2026-08-10" },
+
+    { "name": "Locus Robotics", "category": "automation_controls", "greenhouse_token": "locusrobotics", "verified": true, "verified_job_count": 9, "last_verified": "2026-08-10" },
+    { "name": "Bright Machines", "category": "automation_controls", "lever_token": "brightmachines", "verified": true, "verified_job_count": 13, "last_verified": "2026-08-10" },
+
+    { "name": "Isar Aerospace", "category": "aerospace_defense", "greenhouse_token": "isaraerospace", "verified": true, "verified_job_count": 98, "last_verified": "2026-08-11", "note": "Germany (Ottobrunn), some Norway roles" },
+    { "name": "Helsing", "category": "aerospace_defense", "greenhouse_token": "helsing", "verified": true, "verified_job_count": 138, "last_verified": "2026-08-11", "note": "Germany/France, some UK/US roles on the same board" },
+    { "name": "ICEYE", "category": "aerospace_defense", "ashby_token": "iceye", "verified": true, "verified_job_count": 170, "last_verified": "2026-08-11", "note": "Finland (Espoo), some non-EU roles on the same board" },
+    { "name": "Verkor", "category": "electrical_hardware", "lever_token": "verkor", "verified": true, "verified_job_count": 39, "last_verified": "2026-08-11", "note": "France (Grenoble, Bourbourg)" },
+    { "name": "Marvel Fusion", "category": "electrical_hardware", "greenhouse_token": "marvelfusion", "verified": true, "verified_job_count": 12, "last_verified": "2026-08-11", "note": "Germany (Munich), some US (Fort Collins, CO) roles" },
+    { "name": "Konux", "category": "iot", "greenhouse_token": "konux", "verified": true, "verified_job_count": 4, "last_verified": "2026-08-11", "note": "Germany (Munich)" },
+    { "name": "Vay", "category": "autonomous_vehicles", "greenhouse_token": "vay", "verified": true, "verified_job_count": 12, "last_verified": "2026-08-11", "note": "Germany (Berlin), some US (Las Vegas) roles on the same board" }
+  ],
+  "company_careers": [
+    {
+      "_comment": "Generic company-careers-page scraping requires per-site CSS selectors because every ATS-free careers page is laid out differently. Fill these in once you have inspected the target page's HTML.",
+      "name": "",
+      "careers_url": "",
+      "job_list_selector": "",
+      "title_selector": "",
+      "link_selector": "",
+      "location_selector": ""
+    }
+  ]
+}
